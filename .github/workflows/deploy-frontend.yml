@@ -46,11 +46,33 @@ jobs:
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
-          rsync -avz --delete \
-            --exclude=/devquiz \
-            --exclude=/wordpress \
-            --exclude=/api \
-            -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT -o StrictHostKeyChecking=no" \
-            frontend/out/ \
-            "$SSH_USERNAME@$SSH_HOST:$DEPLOY_PATH/"
+          SSH="ssh -i ~/.ssh/deploy_key -p $SSH_PORT -o StrictHostKeyChecking=no"
+          REMOTE="$SSH_USERNAME@$SSH_HOST:$DEPLOY_PATH/"
+
+          # Deletion is deny-by-default: rsync may only clean inside top-level
+          # entries that this build produces. Everything else in public_html
+          # (devquiz, wordpress, api, syrion, subdomains, manual uploads,
+          # .htaccess) is protected, whatever its name.
+          shopt -s dotglob nullglob
+          FILTERS=(--exclude=/devquiz --exclude=/wordpress --exclude=/api)
+          OWNED=()
+          for entry in frontend/out/*; do
+            name=$(basename "$entry")
+            OWNED+=("$name")
+            FILTERS+=("--filter=R /$name")
+          done
+          FILTERS+=("--filter=P /*")
+
+          # Dry run first; abort if anything outside build-owned paths would be deleted.
+          rsync -an --delete --itemize-changes "${FILTERS[@]}" -e "$SSH" frontend/out/ "$REMOTE" > /tmp/plan.txt
+          while read -r _ path; do
+            top=${path%%/*}
+            if ! printf '%s\n' "${OWNED[@]}" | grep -qxF "$top"; then
+              echo "::error::Refusing to deploy: would delete $path, which this build does not own"
+              exit 1
+            fi
+            echo "will delete: $path"
+          done < <(grep '^\*deleting' /tmp/plan.txt || true)
+
+          rsync -avz --delete "${FILTERS[@]}" -e "$SSH" frontend/out/ "$REMOTE"
           rm -f ~/.ssh/deploy_key
