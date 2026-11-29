@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Check, Copy, ExternalLink } from "lucide-react";
 import { safeUrl } from "./safe-url";
+import { asList, asText } from "./as-list";
 import { type Job, type JobStatus, fromUtc, getJobs, setJobStatus } from "@/lib/admin-api";
 
 const BUCKETS: Record<string, string> = {
@@ -256,7 +257,7 @@ function JobCard({ job: j, onMark }: { job: Job; onMark: (s: JobStatus) => void 
                   <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-primary/15 text-primary align-middle">{q.type}</span>
                 </p>
                 <ul className="list-disc pl-9 text-muted space-y-0.5 mt-1">
-                  {q.talking_points.map((p) => <li key={p}>{p}</li>)}
+                  {asList(q.talking_points).map((p, k) => <li key={k}>{asText(p)}</li>)}
                 </ul>
               </li>
             ))}

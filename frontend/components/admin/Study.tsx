@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ChevronDown, ExternalLink } from "lucide-react";
 import { type Learning, type StudyGuide, getLearning } from "@/lib/admin-api";
 import { safeUrl } from "./safe-url";
+import { asList, asText } from "./as-list";
 
 /** Study guides for the user's own projects and the daily lesson, written by the job finder. */
 export default function Study({ onAuthError }: { onAuthError: (e: unknown) => boolean }) {
@@ -20,7 +21,9 @@ export default function Study({ onAuthError }: { onAuthError: (e: unknown) => bo
 
   if (error) return <p className="text-sm text-danger">{error}</p>;
   if (!data) return <p className="text-muted">Loading…</p>;
-  if (data.guides.length === 0 && !data.lesson) {
+  const guides = asList(data.guides);
+  const gaps = asList(data.gaps);
+  if (guides.length === 0 && !data.lesson) {
     return (
       <div className="bg-card border border-border rounded-xl p-8 text-center text-muted">
         No study guides yet. The job finder sends them here after its daily run.
@@ -29,7 +32,7 @@ export default function Study({ onAuthError }: { onAuthError: (e: unknown) => bo
   }
 
   const lesson = data.lesson;
-  const demand = lesson ? Object.entries(lesson.demand).sort((a, b) => b[1] - a[1]) : [];
+  const demand = lesson ? Object.entries(lesson.demand ?? {}).sort((a, b) => b[1] - a[1]) : [];
 
   return (
     <div className="space-y-6">
@@ -56,18 +59,18 @@ export default function Study({ onAuthError }: { onAuthError: (e: unknown) => bo
         </section>
       )}
 
-      {data.gaps && data.gaps.length > 0 && (
+      {gaps.length > 0 && (
         <section className="bg-card border border-border rounded-xl p-5">
           <p className="text-xs uppercase tracking-wider text-amber-500 mb-2">Skills jobs ask for that your studied projects don&apos;t use yet</p>
           <div className="flex flex-wrap gap-2">
-            {data.gaps.map((g) => (
+            {gaps.map((g) => (
               <span key={g.tech} className="text-sm px-2.5 py-1 rounded-md border border-border text-foreground">
                 {g.tech} <span className="text-subtle">· {g.count} postings</span>
               </span>
             ))}
           </div>
           <p className="text-xs text-subtle mt-2">
-            Based on the {data.guides.length} project{data.guides.length === 1 ? "" : "s"} studied so far. One more project is studied each day.
+            Based on the {guides.length} project{guides.length === 1 ? "" : "s"} studied so far. One more project is studied each day.
           </p>
         </section>
       )}
@@ -80,7 +83,7 @@ export default function Study({ onAuthError }: { onAuthError: (e: unknown) => bo
 
       <section className="space-y-3">
         <h2 className="text-lg font-semibold text-foreground">Study guides for your projects</h2>
-        {data.guides.map((g, i) => (
+        {guides.map((g, i) => (
           <GuideCard key={g.repo} g={g} startOpen={i === 0} />
         ))}
         <p className="text-xs text-subtle">
@@ -91,8 +94,17 @@ export default function Study({ onAuthError }: { onAuthError: (e: unknown) => bo
   );
 }
 
-function GuideCard({ g: { name, studied, sha, base_url, guide: gd }, startOpen }: { g: StudyGuide; startOpen: boolean }) {
+function GuideCard({ g: { name, studied, sha, base_url, guide }, startOpen }: { g: StudyGuide; startOpen: boolean }) {
   const [open, setOpen] = useState(startOpen);
+  const gd = {
+    summary: asText(guide?.summary),
+    interview_pitch: asText(guide?.interview_pitch),
+    how_it_works: asList(guide?.how_it_works).map(asText),
+    tech: asList(guide?.tech),
+    concepts: asList(guide?.concepts),
+    key_files: asList(guide?.key_files),
+    likely_questions: asList(guide?.likely_questions),
+  };
   const file = (path: string) => {
     const href = safeUrl(base_url + path);
     return href ? (
@@ -172,7 +184,7 @@ function GuideCard({ g: { name, studied, sha, base_url, guide: gd }, startOpen }
                   <li key={q.question}>
                     <p className="text-foreground"><span className="text-subtle">{i + 1}.</span> {q.question}</p>
                     <ul className="list-disc pl-9 text-muted space-y-0.5 mt-0.5">
-                      {(q.talking_points ?? []).map((p) => <li key={p}>{p}</li>)}
+                      {asList(q.talking_points).map((p, k) => <li key={k}>{asText(p)}</li>)}
                     </ul>
                   </li>
                 ))}
