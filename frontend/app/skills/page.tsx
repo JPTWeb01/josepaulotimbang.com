@@ -35,13 +35,6 @@ const skillGroups = [
     ],
   },
   {
-    category: "Mobile",
-    skills: [
-      { name: "React Native", level: 60 },
-      { name: "Expo", level: 60 },
-    ],
-  },
-  {
     category: "Backend & APIs",
     skills: [
       { name: "Flask", level: 78 },

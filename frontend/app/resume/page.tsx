@@ -118,9 +118,9 @@ const experience = [
         url: "https://github.com/JPTWeb01/fluentpilot",
         period: "Jul 2026",
         points: [
-          "Web and mobile voice coach; AI orchestrator falls back across Groq, Gemini, Ollama for chat, speech-to-text, TTS",
+          "Voice AI speaking coach; AI orchestrator falls back across Groq, Gemini, Ollama for chat, speech-to-text, TTS",
         ],
-        tech: ["Python", "FastAPI", "PostgreSQL", "Redis", "React", "React Native", "Expo", "Groq API", "Gemini API", "Ollama", "pytest", "Jest"],
+        tech: ["Python", "FastAPI", "PostgreSQL", "Redis", "React", "Groq API", "Gemini API", "Ollama", "pytest", "Jest"],
       },
       {
         name: "AI Blog Generator - WordPress Plugin",
