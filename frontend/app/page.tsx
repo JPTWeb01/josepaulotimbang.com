@@ -51,7 +51,7 @@ const skillGroups = [
   { label: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"] },
   { label: "Backend", items: ["PHP / CodeIgniter", "Python / Flask", "REST APIs"] },
   { label: "Database", items: ["MySQL", "MongoDB"] },
-  { label: "AI", items: ["Gemini API", "OpenAI API", "Prompt Engineering", "Retrieval-Augmented Generation"] },
+  { label: "AI", items: ["Gemini API", "Groq API", "Ollama", "AI Agents", "Prompt Engineering", "Retrieval-Augmented Generation"] },
 ];
 
 const stats = [

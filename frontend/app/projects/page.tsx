@@ -15,6 +15,26 @@ export const metadata: Metadata = pageMetadata({
 
 const projects = [
   {
+    slug: "job-finder",
+    title: "Job Finder",
+    excerpt:
+      "Agentic AI job search that runs every morning on GitHub Actions — pulls Canadian and remote developer jobs from 8 sources, scores each against my resume with Gemini, and drafts cover letters and interview prep for the top matches.",
+    tech: ["Python", "Gemini API", "OpenRouter", "Groq API", "AI Agents", "GitHub Actions"],
+    github: null,
+    live: null,
+    status: "Live" as const,
+  },
+  {
+    slug: "syrion",
+    title: "Syrion",
+    excerpt:
+      "Local-first personal AI assistant — runs LLMs on my own PC with Ollama, asks before using cloud models, and needs my approval for every action an agent takes.",
+    tech: ["Python", "FastAPI", "Next.js", "TypeScript", "Ollama", "WebAuthn", "Whisper"],
+    github: "https://github.com/JPTWeb01/syrion-personal-assistant",
+    live: null,
+    status: "Completed" as const,
+  },
+  {
     slug: "pamangan",
     title: "pamangan.com",
     excerpt:
@@ -35,11 +55,41 @@ const projects = [
     status: "Live" as const,
   },
   {
+    slug: "the-playmix-pantry",
+    title: "The Playmix Pantry",
+    excerpt:
+      "Headless WooCommerce + static Next.js store for a Canadian sensory toy shop, with Stripe checkout, province-based shipping, and Chit Chats shipment integration.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Headless WordPress", "WooCommerce", "Stripe", "Docker"],
+    github: null,
+    live: null,
+    status: "Completed" as const,
+  },
+  {
+    slug: "josepaulotimbang-com",
+    title: "josepaulotimbang.com",
+    excerpt:
+      "This portfolio — a Next.js 16 static site with a CodeIgniter 4 API, an AI resume chatbot, and a private admin dashboard for analytics, chat logs, and job matches.",
+    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "CodeIgniter 4", "MySQL", "GitHub Actions"],
+    github: "https://github.com/JPTWeb01/josepaulotimbang.com",
+    live: "https://josepaulotimbang.com",
+    status: "Live" as const,
+  },
+  {
+    slug: "fluentpilot",
+    title: "FluentPilot",
+    excerpt:
+      "Voice-first AI English speaking coach for web and mobile — push-to-talk practice, grammar and pronunciation feedback, and mock interviews, with fallbacks across Groq, Gemini, and Ollama.",
+    tech: ["Python", "FastAPI", "PostgreSQL", "React", "React Native", "Expo", "Groq", "Gemini", "Ollama"],
+    github: "https://github.com/JPTWeb01/fluentpilot",
+    live: null,
+    status: "Completed" as const,
+  },
+  {
     slug: "devquiz",
     title: "DevQuiz",
     excerpt:
-      "Developer quiz platform with AI-generated questions, weekly scheduling, real-time scoring, and an admin panel.",
-    tech: ["React", "FastAPI", "Python", "AI Generation"],
+      "Developer quiz platform with AI-generated questions, an AI tutor after every answer, daily auto-scheduling, progress tracking, and an admin panel.",
+    tech: ["React", "TypeScript", "FastAPI", "Python", "MySQL", "Groq", "Gemini"],
     github: "https://github.com/JPTWeb01/devquiz",
     live: "https://devquiz.josepaulotimbang.com",
     status: "Live" as const,
@@ -48,7 +98,7 @@ const projects = [
     slug: "paulo-ai-chatbot",
     title: "Paulo AI Resume Chatbot",
     excerpt:
-      "AI-powered resume chatbot built with Python and Flask — answers recruiter questions about my background, embedded into WordPress as a plugin.",
+      "AI-powered resume chatbot built with Python and Flask — answers recruiter questions about my background. First embedded in WordPress as a plugin, now the chat widget on this site.",
     tech: ["Python", "Flask", "Gemini API", "WordPress", "JavaScript", "Render.com"],
     github: "https://github.com/JPTWeb01/paulo-ai-chatbot",
     live: null,
@@ -58,7 +108,7 @@ const projects = [
     slug: "ai-blog-generator",
     title: "AI Blog Generator",
     excerpt:
-      "WordPress plugin that autonomously generates and publishes AI-powered blog posts using the Groq API on a scheduled WP-Cron job.",
+      "WordPress plugin that generates and publishes AI-powered blog posts using the Groq API, with daily auto-posting on a WP-Cron schedule.",
     tech: ["PHP 8", "React 18", "Webpack", "Groq API", "WP REST API", "WP-Cron", "GitHub Actions"],
     github: "https://github.com/JPTWeb01/ai-blog-generator",
     live: null,

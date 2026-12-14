@@ -127,9 +127,9 @@ const experience = [
         url: "https://github.com/JPTWeb01/ai-blog-generator",
         period: "Apr 2026 - Jun 2026",
         points: [
-          "WordPress plugin that writes and publishes posts with Gemini from a React admin via a nonce-protected REST API",
+          "WordPress plugin that writes posts with Groq (Llama 3.3 70B) in a React admin and auto-posts daily via WP-Cron",
         ],
-        tech: ["PHP", "WordPress", "React", "Gemini API", "GitHub Actions"],
+        tech: ["PHP", "WordPress", "React", "Webpack", "Groq API", "WP-Cron", "GitHub Actions"],
       },
     ],
     tech: [],

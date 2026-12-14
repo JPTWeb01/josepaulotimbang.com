@@ -163,7 +163,7 @@ export default function AboutPage() {
               {
                 icon: "◈",
                 title: "AI Integration",
-                body: "Building practical AI features that hold up in production — LLM integration (Gemini, OpenAI, Groq) with fallback logic, caching, and careful prompt design, not just an API call bolted on.",
+                body: "Building practical AI features that hold up in production — LLM integration (Gemini, Groq, OpenRouter, and local models with Ollama) with fallback logic, caching, and careful prompt design, not just an API call bolted on.",
               },
               {
                 icon: "◈",

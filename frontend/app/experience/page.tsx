@@ -13,21 +13,26 @@ export const metadata: Metadata = pageMetadata({
 
 const experiences = [
   {
-    role: "Freelance Full-Stack Developer",
-    company: "Personal Projects",
+    role: "Freelance Full-Stack & AI Developer",
+    company: "Independent Projects",
     type: "Freelance",
     location: "",
     start_date: "2024-01-01",
     end_date: null,
     is_current: true,
     description:
-      "Building and deploying full-stack web applications and AI-powered platforms as self-initiated projects. Shipping production projects end-to-end — from architecture to deployment — with CI/CD pipelines and cloud hosting.",
+      "Designing, building, and deploying full-stack web and AI applications end to end, from architecture and APIs to CI/CD and hosting. Recent work centres on AI agents, local and cloud LLMs, and headless e-commerce.",
     highlights: [
+      "Built Job Finder — agentic AI job search that runs daily on GitHub Actions, scores postings from 8 sources against my resume with Gemini (OpenRouter and Groq fallbacks), and drafts cover letters and interview prep",
+      "Built Syrion — local-first personal AI assistant with on-device Ollama models, passkey login, approval for every agent action, a hash-chained audit log, RAG over personal notes, and Whisper voice input",
       "Built pamangan.com — AI recipe platform with Google Gemini and Groq fallback, React, Flask, MongoDB Atlas, and a JWT admin dashboard, now powering the website of a small family-owned Kapampangan food business",
       "Launched MyCuddlyCub.ca — Canadian online store with headless WordPress + WooCommerce, a static Next.js storefront, Stripe Checkout, order tracking, and automatic rebuilds on catalogue changes",
-      "Shipped DevQuiz — developer quiz platform with AI-generated questions, role-based access, FastAPI, and GitHub Actions CI/CD",
-      "Created AI Blog Generator — WordPress plugin using Groq API, React 18, Webpack, and WP-Cron for autonomous post scheduling",
-      "Built Paulo AI Resume Chatbot — Gemini-powered chat widget embedded as a WordPress PHP plugin, backend on Render.com",
+      "Built The Playmix Pantry — headless WooCommerce + Next.js store for a Canadian sensory toy shop with Stripe checkout, province-based shipping, and Chit Chats shipment integration",
+      "Rebuilt josepaulotimbang.com in Next.js 16 with a CodeIgniter 4 API, an AI resume chatbot, and a JWT admin dashboard for GA4 and Search Console analytics, AI chat logs, and job matches",
+      "Built FluentPilot — voice AI English coach for web and mobile (React, React Native/Expo, FastAPI) with Groq, Gemini, and Ollama fallbacks for chat, speech-to-text, and text-to-speech",
+      "Shipped DevQuiz — developer quiz platform with AI-generated questions and an AI tutor (Groq, Gemini), role-based access, FastAPI, and GitHub Actions CI/CD",
+      "Created AI Blog Generator — WordPress plugin using the Groq API (Llama 3.3 70B), React 18, Webpack, and WP-Cron for daily auto-posting",
+      "Built Paulo AI Resume Chatbot — Flask + Gemini chat backend on Render.com, first embedded as a WordPress plugin and now powering this site's chat widget",
       "Implemented CI/CD pipelines with GitHub Actions for automated SSH deployment to Hostinger and Render",
     ],
   },
