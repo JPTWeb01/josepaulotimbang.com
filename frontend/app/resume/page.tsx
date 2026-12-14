@@ -39,7 +39,7 @@ const experience = [
     company: "Independent Projects",
     role: "Freelance Full-Stack & AI Developer",
     type: "Freelance",
-    period: "2024 - Present",
+    period: "",
     current: true,
     points: [
       "Build and deploy full-stack web and AI apps end to end: architecture, APIs, databases, CI/CD, and hosting",
@@ -51,7 +51,7 @@ const experience = [
         points: [
           "Built an agentic AI pipeline running daily on GitHub Actions that pulls developer jobs from 8 job boards and APIs",
           "Scores each posting 0-100 against the resume with Gemini (OpenRouter, Groq fallbacks), capped at 45 AI calls a run",
-          "Tool-using AI agents research top companies and draft cover letters and interview prep for the admin dashboard",
+          "Developed tool-using AI agents that research companies and draft cover letters and interview prep",
         ],
         tech: ["Python", "Gemini API", "OpenRouter", "Groq API", "AI Agents", "LLM Tool Use", "Prompt Engineering", "REST APIs", "GitHub Actions"],
       },
@@ -61,8 +61,8 @@ const experience = [
         period: "Nov 2026 - Dec 2026",
         points: [
           "Built a privacy-first AI assistant running LLMs on-device with Ollama; cloud models (Groq, Gemini) only with permission",
-          "Security-first: passkey (WebAuthn) login, approval for every agent action, hash-chained audit log, threat model",
-          "Next.js dashboard with RAG chat over personal notes, specialized agents, and Whisper speech-to-text voice input",
+          "Secured it with passkey (WebAuthn) login, per-action approval, a hash-chained audit log, and a threat model",
+          "Added a Next.js dashboard with RAG chat over notes, specialized agents, and Whisper speech-to-text voice input",
         ],
         tech: ["Python", "FastAPI", "SQLite", "Next.js", "TypeScript", "Tailwind CSS", "Ollama", "Groq API", "Gemini API", "Whisper", "WebAuthn"],
       },
@@ -72,7 +72,7 @@ const experience = [
         period: "May 2026 - Present",
         points: [
           "Built an AI recipe platform for a family-owned Kapampangan food business; caches every AI recipe in MongoDB",
-          "Gemini with automatic Groq fallback; meal planner with PDF grocery lists, JWT admin dashboard, CSP/HSTS, and CI/CD",
+          "Added Gemini with Groq fallback, a meal planner with PDF grocery lists, a JWT admin dashboard, CSP/HSTS, and CI/CD",
         ],
         tech: ["React", "Python", "Flask", "MongoDB Atlas", "Gemini API", "Groq API", "JWT", "Docker", "Hugging Face Spaces", "GitHub Actions"],
       },
@@ -81,8 +81,8 @@ const experience = [
         url: "https://mycuddlycub.ca",
         period: "Nov 2026 - Present",
         points: [
-          "Launched a Canadian dropshipping store: headless WooCommerce, static Next.js storefront, Stripe Checkout + webhooks",
-          "Custom WordPress plugin for suppliers, order tracking, and auto-rebuilds on catalogue changes via GitHub Actions",
+          "Launched a Canadian dropshipping store on headless WooCommerce with a Next.js storefront and Stripe webhooks",
+          "Wrote a WordPress plugin for suppliers, order tracking, and catalogue-triggered rebuilds via GitHub Actions",
         ],
         tech: ["Next.js", "TypeScript", "Tailwind CSS", "WordPress", "WooCommerce", "PHP", "Stripe API", "Docker", "GitHub Actions"],
       },
@@ -100,7 +100,7 @@ const experience = [
         period: "Jun 2026 - Present",
         points: [
           "Rebuilt the portfolio in Next.js 16 with a CodeIgniter 4 REST API and an AI resume chatbot (Flask + Gemini)",
-          "JWT-protected admin dashboard with GA4 and Search Console reports, AI chat logs, and Job Finder matches",
+          "Built a JWT-protected admin dashboard with GA4 and Search Console reports, AI chat logs, and job matches",
         ],
         tech: ["Next.js", "React", "TypeScript", "PHP", "CodeIgniter 4", "MySQL", "Flask", "Gemini API", "JWT", "GA4 Data API", "GitHub Actions"],
       },
@@ -109,7 +109,7 @@ const experience = [
         url: "https://github.com/JPTWeb01/devquiz",
         period: "Jun 2026 - Jul 2026",
         points: [
-          "Quiz platform with AI-generated questions and an AI tutor (Groq, Gemini), JWT role-based access, daily scheduling",
+          "Built a quiz platform with AI-generated questions, an AI tutor (Groq, Gemini), JWT roles, and daily scheduling",
         ],
         tech: ["React", "TypeScript", "Vite", "Python", "FastAPI", "SQLAlchemy", "MySQL", "JWT", "Groq API", "Gemini API", "GitHub Actions"],
       },
@@ -118,7 +118,7 @@ const experience = [
         url: "https://github.com/JPTWeb01/fluentpilot",
         period: "Jul 2026",
         points: [
-          "Voice AI speaking coach; AI orchestrator falls back across Groq, Gemini, Ollama for chat, speech-to-text, TTS",
+          "Built a voice AI coach whose orchestrator falls back across Groq, Gemini, Ollama for chat, speech-to-text, TTS",
         ],
         tech: ["Python", "FastAPI", "PostgreSQL", "Redis", "React", "Groq API", "Gemini API", "Ollama", "pytest", "Vitest"],
       },
@@ -127,7 +127,7 @@ const experience = [
         url: "https://github.com/JPTWeb01/ai-blog-generator",
         period: "Apr 2026 - Jun 2026",
         points: [
-          "WordPress plugin that writes posts with Groq (Llama 3.3 70B) in a React admin and auto-posts daily via WP-Cron",
+          "Built a WordPress plugin that writes posts with Groq (Llama 3.3 70B) and auto-publishes daily via WP-Cron",
         ],
         tech: ["PHP", "WordPress", "React", "Webpack", "Groq API", "WP-Cron", "GitHub Actions"],
       },
@@ -186,7 +186,7 @@ const skills = [
   { category: "Frontend", items: ["React", "Next.js", "HTML5", "CSS3", "Tailwind CSS", "shadcn/ui", "Bootstrap", "Vite"] },
   { category: "Backend & APIs", items: ["FastAPI", "Flask", "CodeIgniter 4", "REST APIs", "SQLAlchemy", "Pydantic", "WordPress Plugin Development"] },
   { category: "Databases", items: ["MySQL", "PostgreSQL", "MongoDB Atlas", "SQLite", "Redis"] },
-  { category: "AI & LLMs", items: ["Google Gemini API", "Groq API", "OpenRouter", "Ollama (local LLMs)", "AI Agents & Tool Use", "LLM Integration", "Multi-Provider Fallback", "Prompt Engineering", "Retrieval-Augmented Generation (RAG)", "Speech-to-Text (Whisper)", "Text-to-Speech"] },
+  { category: "AI & LLMs", items: ["Google Gemini API", "Groq API", "OpenRouter", "Ollama (local LLMs)", "AI Agents & Tool Use", "Multi-Provider Fallback", "LLM Integration", "Prompt Engineering", "Retrieval-Augmented Generation (RAG)", "Speech-to-Text (Whisper)", "Text-to-Speech"] },
   { category: "E-Commerce & CMS", items: ["WooCommerce", "Stripe Checkout & Webhooks", "Shopify", "WordPress (incl. headless)"] },
   { category: "DevOps & Cloud", items: ["Git", "GitHub Actions", "CI/CD", "Docker", "Docker Compose", "Linux/SSH", "Hostinger", "Render", "Hugging Face Spaces"] },
   { category: "Security", items: ["JWT Authentication", "Passkeys (WebAuthn)", "Security Headers (CSP, HSTS)", "Rate Limiting", "Secret Scanning"] },
@@ -306,7 +306,7 @@ export default function ResumePage() {
                   )}
                 </div>
                 <p className="text-sm text-primary mb-1">{job.company} <span className="text-muted">· {job.type}</span></p>
-                <p className="text-xs text-muted mb-4">{job.period}</p>
+                {job.period && <p className="text-xs text-muted mb-4">{job.period}</p>}
                 <Bullets points={job.points} />
                 {job.projects && (
                   <div className="space-y-6 mb-4">

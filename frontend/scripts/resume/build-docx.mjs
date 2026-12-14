@@ -86,7 +86,8 @@ skills.forEach((g) => children.push(new Paragraph({
   ],
 })));
 
-const bullet = (text) => new Paragraph({
+const bullet = (text, keepNext = false) => new Paragraph({
+  keepNext,
   numbering: { reference: "bullets", level: 0 }, spacing: { after: 20 },
   children: [new TextRun({ text: dash(text), size: 20 })],
 });
@@ -106,7 +107,7 @@ experience.forEach((job, idx) => {
     tabStops: [{ type: TabStopType.RIGHT, position: 10080 }],
     children: [
       new TextRun({ text: job.role, bold: true, size: 22 }),
-      new TextRun({ text: `\t${dash(job.period)}`, size: 20, color: MUTED }),
+      ...(job.period ? [new TextRun({ text: `\t${dash(job.period)}`, size: 20, color: MUTED })] : []),
     ],
   }));
   children.push(new Paragraph({
@@ -122,7 +123,8 @@ experience.forEach((job, idx) => {
       tabStops: [{ type: TabStopType.RIGHT, position: 10080 }],
       children: [...title, new TextRun({ text: `\t${dash(p.period)}`, size: 18, color: MUTED })],
     }));
-    p.points.forEach((pt) => children.push(bullet(pt)));
+    // keepNext holds each project together, so its Tech line never lands alone on the next page.
+    p.points.forEach((pt) => children.push(bullet(pt, true)));
     if (p.tech.length) children.push(techLine(p.tech));
   });
   if (job.tech.length) children.push(techLine(job.tech));
