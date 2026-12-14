@@ -11,21 +11,125 @@ export const metadata: Metadata = pageMetadata({
   path: "/resume",
 });
 
+// scripts/resume/build-docx.mjs reads the arrays and summary below to build the
+// downloadable PDF, so keep them plain data (no JSX or function calls inside).
+type Project = {
+  name: string;
+  url?: string;
+  period: string;
+  points: string[];
+  tech: string[];
+};
+type Job = {
+  company: string;
+  role: string;
+  type: string;
+  period: string;
+  current: boolean;
+  points: string[];
+  projects?: Project[];
+  tech: string[];
+};
+
 const experience = [
   {
-    company: "Personal Projects",
-    role: "Freelance Full-Stack Developer",
+    company: "Independent Projects",
+    role: "Freelance Full-Stack & AI Developer",
     type: "Freelance",
     period: "2024 - Present",
     current: true,
     points: [
-      "Built pamangan.com - AI recipe platform (Gemini with Groq fallback) for recipe generation, grocery lists, and nutrition info, integrated into the ordering site for a small family-owned Kapampangan food business; React, Flask, MongoDB Atlas, JWT admin",
-      "Launched MyCuddlyCub.ca - Canadian dropshipping store for baby and kids' products: headless WordPress + WooCommerce with a static Next.js/TypeScript storefront, Stripe Checkout with webhooks, order tracking, and auto-rebuilds on catalogue changes via GitHub Actions",
-      "Shipped DevQuiz - quiz platform with AI-generated questions, FastAPI, role-based access, GitHub Actions CI/CD",
-      "Created AI Blog Generator WordPress plugin using Groq API, React 18, Webpack, and WP-Cron",
-      "Built Paulo AI Resume Chatbot (Gemini API) embedded as a WordPress PHP plugin, backend on Render.com",
+      "Build and deploy full-stack web and AI apps end to end: architecture, APIs, databases, CI/CD, and hosting",
     ],
-    tech: ["React", "Next.js", "TypeScript", "Python", "Flask", "FastAPI", "PHP", "WooCommerce", "Stripe", "MongoDB", "MySQL", "Gemini API", "Groq API"],
+    projects: [
+      {
+        name: "Job Finder - Agentic AI Job Search",
+        period: "Nov 2026 - Present",
+        points: [
+          "Built an agentic AI pipeline running daily on GitHub Actions that pulls developer jobs from 8 job boards and APIs",
+          "Scores each posting 0-100 against the resume with Gemini (OpenRouter, Groq fallbacks), capped at 45 AI calls a run",
+          "Tool-using AI agents research top companies and draft cover letters and interview prep for the admin dashboard",
+        ],
+        tech: ["Python", "Gemini API", "OpenRouter", "Groq API", "AI Agents", "LLM Tool Use", "Prompt Engineering", "REST APIs", "GitHub Actions"],
+      },
+      {
+        name: "Syrion - Local-First Personal AI Assistant",
+        url: "https://github.com/JPTWeb01/syrion-personal-assistant",
+        period: "Nov 2026 - Dec 2026",
+        points: [
+          "Built a privacy-first AI assistant running LLMs on-device with Ollama; cloud models (Groq, Gemini) only with permission",
+          "Security-first: passkey (WebAuthn) login, approval for every agent action, hash-chained audit log, threat model",
+          "Next.js dashboard with RAG chat over personal notes, specialized agents, and Whisper speech-to-text voice input",
+        ],
+        tech: ["Python", "FastAPI", "SQLite", "Next.js", "TypeScript", "Tailwind CSS", "Ollama", "Groq API", "Gemini API", "Whisper", "WebAuthn"],
+      },
+      {
+        name: "pamangan.com - AI Recipe Platform",
+        url: "https://pamangan.com",
+        period: "May 2026 - Present",
+        points: [
+          "Built an AI recipe platform for a family-owned Kapampangan food business; caches every AI recipe in MongoDB",
+          "Gemini with automatic Groq fallback; meal planner with PDF grocery lists, JWT admin dashboard, CSP/HSTS, and CI/CD",
+        ],
+        tech: ["React", "Python", "Flask", "MongoDB Atlas", "Gemini API", "Groq API", "JWT", "Docker", "Hugging Face Spaces", "GitHub Actions"],
+      },
+      {
+        name: "MyCuddlyCub.ca - E-Commerce Store",
+        url: "https://mycuddlycub.ca",
+        period: "Nov 2026 - Present",
+        points: [
+          "Launched a Canadian dropshipping store: headless WooCommerce, static Next.js storefront, Stripe Checkout + webhooks",
+          "Custom WordPress plugin for suppliers, order tracking, and auto-rebuilds on catalogue changes via GitHub Actions",
+        ],
+        tech: ["Next.js", "TypeScript", "Tailwind CSS", "WordPress", "WooCommerce", "PHP", "Stripe API", "Docker", "GitHub Actions"],
+      },
+      {
+        name: "The Playmix Pantry - E-Commerce Store",
+        period: "Nov 2026 - Dec 2026",
+        points: [
+          "Built a headless WooCommerce + Next.js store for a Canadian sensory toy shop, with a custom plugin for Stripe checkout, province-based shipping, and Chit Chats shipments with tracking sync",
+        ],
+        tech: ["Next.js", "TypeScript", "Tailwind CSS", "WordPress", "WooCommerce", "PHP", "Stripe API", "Docker", "GitHub Actions"],
+      },
+      {
+        name: "josepaulotimbang.com - Portfolio & Admin Dashboard",
+        url: "https://josepaulotimbang.com",
+        period: "Jun 2026 - Present",
+        points: [
+          "Rebuilt the portfolio in Next.js 16 with a CodeIgniter 4 REST API and an AI resume chatbot (Flask + Gemini)",
+          "JWT-protected admin dashboard with GA4 and Search Console reports, AI chat logs, and Job Finder matches",
+        ],
+        tech: ["Next.js", "React", "TypeScript", "PHP", "CodeIgniter 4", "MySQL", "Flask", "Gemini API", "JWT", "GA4 Data API", "GitHub Actions"],
+      },
+      {
+        name: "DevQuiz - AI Quiz Platform",
+        url: "https://github.com/JPTWeb01/devquiz",
+        period: "Jun 2026 - Jul 2026",
+        points: [
+          "Quiz platform with AI-generated questions and an AI tutor (Groq, Gemini), JWT role-based access, daily scheduling",
+        ],
+        tech: ["React", "TypeScript", "Vite", "Python", "FastAPI", "SQLAlchemy", "MySQL", "JWT", "Groq API", "Gemini API", "GitHub Actions"],
+      },
+      {
+        name: "FluentPilot - Voice AI English Coach",
+        url: "https://github.com/JPTWeb01/fluentpilot",
+        period: "Jul 2026",
+        points: [
+          "Web and mobile voice coach; AI orchestrator falls back across Groq, Gemini, Ollama for chat, speech-to-text, TTS",
+        ],
+        tech: ["Python", "FastAPI", "PostgreSQL", "Redis", "React", "React Native", "Expo", "Groq API", "Gemini API", "Ollama", "pytest", "Jest"],
+      },
+      {
+        name: "AI Blog Generator - WordPress Plugin",
+        url: "https://github.com/JPTWeb01/ai-blog-generator",
+        period: "Apr 2026 - Jun 2026",
+        points: [
+          "WordPress plugin that writes and publishes posts with Gemini from a React admin via a nonce-protected REST API",
+        ],
+        tech: ["PHP", "WordPress", "React", "Gemini API", "GitHub Actions"],
+      },
+    ],
+    tech: [],
   },
   {
     company: "Savvytech Computer Services",
@@ -34,11 +138,9 @@ const experience = [
     period: "Apr 2020 - Oct 2022",
     current: false,
     points: [
-      "Built and repaired custom PCs, replaced faulty components, and configured BIOS/UEFI settings",
-      "Performed advanced data recovery and implemented cybersecurity measures for clients",
-      "Managed inventory, supplier relations, and client communications",
+      "Built and repaired custom PCs, performed data recovery, and set up cybersecurity measures for clients",
     ],
-    tech: ["PC Hardware", "Networking", "Windows", "Cybersecurity"],
+    tech: [],
   },
   {
     company: "Carolinas Dream Team",
@@ -47,11 +149,9 @@ const experience = [
     period: "Dec 2020 - Apr 2022",
     current: false,
     points: [
-      "Designed marketing materials, updated WordPress websites, and customised site themes",
-      "Managed automated email campaigns using Mailchimp and created social media graphics",
-      "Monitored website performance with Google Analytics and prepared weekly reports",
+      "Updated and customised WordPress websites, ran Mailchimp campaigns, and reported on Google Analytics",
     ],
-    tech: ["WordPress", "Mailchimp", "Google Analytics", "Figma"],
+    tech: [],
   },
   {
     company: "Cyberbacker",
@@ -62,7 +162,6 @@ const experience = [
     points: [
       "Developed and maintained responsive websites and custom internal management tools",
       "Integrated live chat, social media channels, and SEO strategies to increase engagement",
-      "Provided technical support and troubleshooting for internal systems",
     ],
     tech: ["PHP", "JavaScript", "HTML", "CSS", "SEO"],
   },
@@ -73,20 +172,22 @@ const experience = [
     period: "2013 - 2017",
     current: false,
     points: [
-      "WordPress sites and CodeIgniter apps for US real estate, design, and small business clients",
-      "End-to-end delivery: design, development, SEO, Google Analytics, and social media integration",
+      "Built WordPress sites and CodeIgniter apps for US real estate, design, and small business clients, with SEO",
     ],
-    tech: ["WordPress", "CodeIgniter", "PHP", "HTML", "CSS", "SEO"],
+    tech: [],
   },
-];
+] as Job[];
 
 const skills = [
-  { category: "Frontend", items: ["React", "JavaScript", "TypeScript", "HTML5/CSS3", "Next.js", "Bootstrap", "Tailwind CSS", "WordPress", "Shopify"] },
-  { category: "Backend", items: ["Python", "PHP", "Flask", "FastAPI", "REST APIs", "SQLAlchemy"] },
-  { category: "Databases", items: ["MySQL", "MongoDB", "PostgreSQL"] },
-  { category: "AI & APIs", items: ["Gemini API", "Groq API", "LLM Integration", "Prompt Engineering", "Retrieval-Augmented Generation"] },
-  { category: "DevOps", items: ["Git", "GitHub Actions", "CI/CD", "Linux/SSH", "Render", "Hostinger"] },
-  { category: "SEO & Design", items: ["Google Analytics", "Yoast SEO", "SEMrush", "Figma", "Photoshop"] },
+  { category: "Languages", items: ["JavaScript", "TypeScript", "Python", "PHP", "SQL", "HTML5", "CSS3"] },
+  { category: "Frontend", items: ["React", "Next.js", "React Native", "Expo", "Vite", "Tailwind CSS", "shadcn/ui", "Bootstrap"] },
+  { category: "Backend & APIs", items: ["FastAPI", "Flask", "CodeIgniter 4", "REST APIs", "SQLAlchemy", "Pydantic", "WordPress Plugin Development"] },
+  { category: "Databases", items: ["MySQL", "PostgreSQL", "MongoDB Atlas", "SQLite", "Redis"] },
+  { category: "AI & LLMs", items: ["Google Gemini API", "Groq API", "OpenRouter", "Ollama (local LLMs)", "AI Agents & Tool Use", "LLM Integration", "Multi-Provider Fallback", "Prompt Engineering", "Retrieval-Augmented Generation (RAG)", "Speech-to-Text (Whisper)", "Text-to-Speech"] },
+  { category: "E-Commerce", items: ["WooCommerce", "Headless WordPress", "Stripe Checkout & Webhooks", "Shopify"] },
+  { category: "DevOps & Cloud", items: ["Git", "GitHub Actions", "CI/CD", "Docker", "Docker Compose", "Linux/SSH", "Hostinger", "Render", "Hugging Face Spaces"] },
+  { category: "Security & Testing", items: ["JWT Authentication", "Passkeys (WebAuthn)", "Security Headers (CSP, HSTS)", "Rate Limiting", "Secret Scanning", "pytest", "Jest"] },
+  { category: "SEO & Analytics", items: ["Google Analytics 4", "Google Search Console", "Yoast SEO", "SEMrush", "Figma", "Photoshop"] },
 ];
 
 const certifications = [
@@ -96,6 +197,29 @@ const certifications = [
   { name: "Version Control", issuer: "Meta / Coursera", year: "2026" },
 ];
 
+function TechTags({ tech }: { tech: string[] }) {
+  if (tech.length === 0) return null;
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      {tech.map((t) => (
+        <span key={t} className="text-xs px-2 py-0.5 rounded-md bg-card border border-border text-muted">{t}</span>
+      ))}
+    </div>
+  );
+}
+
+function Bullets({ points }: { points: string[] }) {
+  return (
+    <ul className="space-y-1.5 mb-4">
+      {points.map((pt, j) => (
+        <li key={j} className="text-sm text-foreground/80 flex gap-2">
+          <span className="text-primary mt-1 shrink-0">›</span>{pt}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function ResumePage() {
   return (
     <main className="max-w-4xl mx-auto px-6 py-24">
@@ -103,13 +227,16 @@ export default function ResumePage() {
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6 mb-16">
           <div>
             <h1 className="text-4xl font-bold text-foreground mb-2">Jose Paulo Timbang</h1>
-            <p className="text-lg text-primary font-medium mb-4">Full-Stack Developer</p>
+            <p className="text-lg text-primary font-medium mb-4">Full-Stack Developer | AI &amp; LLM Applications</p>
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
-              <span className="flex items-center gap-1.5"><MapPin size={14} />Stittsville, ON, Canada</span>
+              <span className="flex items-center gap-1.5"><MapPin size={14} />Stittsville (Ottawa), ON, Canada</span>
               <span className="flex items-center gap-1.5"><Phone size={14} />(613) 890-9037</span>
               <span className="flex items-center gap-1.5"><Mail size={14} />contactme@josepaulotimbang.com</span>
               <Link href="https://linkedin.com/in/josepaulotimbang" target="_blank" className="flex items-center gap-1.5 hover:text-primary transition-colors">
                 <ExternalLink size={14} />linkedin.com/in/josepaulotimbang
+              </Link>
+              <Link href="https://github.com/JPTWeb01" target="_blank" className="flex items-center gap-1.5 hover:text-primary transition-colors">
+                <ExternalLink size={14} />github.com/JPTWeb01
               </Link>
             </div>
           </div>
@@ -124,15 +251,35 @@ export default function ResumePage() {
         <section className="mb-14">
           <h2 className="text-xs font-semibold text-muted uppercase tracking-widest mb-4">Professional Summary</h2>
           <p className="text-foreground/80 leading-relaxed">
-            Full-Stack Developer with 8 years of experience building and deploying responsive web applications and AI-powered
-            platforms. Proficient in React, Python, PHP, Flask, FastAPI, and REST API development. Experienced in LLM integration
-            using Google Gemini and Groq APIs, JWT authentication, MongoDB, MySQL, SQLAlchemy, CI/CD pipelines, and GitHub
-            Actions. Skilled in cloud deployment, prompt engineering, and building scalable full-stack solutions.
+            Full-Stack Developer with 8 years of experience building and deploying web applications, now focused on AI-powered
+            products. Builds end to end with React, Next.js, TypeScript, Python (FastAPI, Flask), and PHP (WordPress, WooCommerce,
+            CodeIgniter), on MySQL, PostgreSQL, and MongoDB with REST APIs. Hands-on LLM integration with Google Gemini, Groq,
+            OpenRouter, and local models through Ollama, including agentic AI workflows with tool use, multi-provider fallback, and
+            speech-to-text and text-to-speech. Ships with Docker, GitHub Actions CI/CD, JWT and passkey authentication, and a
+            security-first approach.
           </p>
         </section>
       </AnimateIn>
 
       <AnimateIn delay={0.1}>
+        <section className="mb-14">
+          <h2 className="text-xs font-semibold text-muted uppercase tracking-widest mb-8">Technical Skills</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {skills.map((group) => (
+              <div key={group.category}>
+                <p className="text-xs text-muted uppercase tracking-wider mb-2">{group.category}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {group.items.map((item) => (
+                    <span key={item} className="text-sm px-2.5 py-1 rounded-lg bg-card border border-border text-foreground/80">{item}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </AnimateIn>
+
+      <AnimateIn delay={0.15}>
         <section className="mb-14">
           <h2 className="text-xs font-semibold text-muted uppercase tracking-widest mb-8">Experience</h2>
           <div className="space-y-10">
@@ -147,38 +294,26 @@ export default function ResumePage() {
                 </div>
                 <p className="text-sm text-primary mb-1">{job.company} <span className="text-muted">· {job.type}</span></p>
                 <p className="text-xs text-muted mb-4">{job.period}</p>
-                <ul className="space-y-1.5 mb-4">
-                  {job.points.map((pt, j) => (
-                    <li key={j} className="text-sm text-foreground/80 flex gap-2">
-                      <span className="text-primary mt-1 shrink-0">›</span>{pt}
-                    </li>
-                  ))}
-                </ul>
-                {job.tech.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5">
-                    {job.tech.map((t) => (
-                      <span key={t} className="text-xs px-2 py-0.5 rounded-md bg-card border border-border text-muted">{t}</span>
+                <Bullets points={job.points} />
+                {job.projects && (
+                  <div className="space-y-6 mb-4">
+                    {job.projects.map((p) => (
+                      <div key={p.name} className="rounded-xl bg-card/50 border border-border p-4">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 mb-2">
+                          <h4 className="text-sm font-semibold text-foreground">
+                            {p.url ? (
+                              <Link href={p.url} target="_blank" className="hover:text-primary transition-colors">{p.name}</Link>
+                            ) : p.name}
+                          </h4>
+                          <span className="text-xs text-muted">{p.period}</span>
+                        </div>
+                        <Bullets points={p.points} />
+                        <TechTags tech={p.tech} />
+                      </div>
                     ))}
                   </div>
                 )}
-              </div>
-            ))}
-          </div>
-        </section>
-      </AnimateIn>
-
-      <AnimateIn delay={0.15}>
-        <section className="mb-14">
-          <h2 className="text-xs font-semibold text-muted uppercase tracking-widest mb-8">Technical Skills</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {skills.map((group) => (
-              <div key={group.category}>
-                <p className="text-xs text-muted uppercase tracking-wider mb-2">{group.category}</p>
-                <div className="flex flex-wrap gap-1.5">
-                  {group.items.map((item) => (
-                    <span key={item} className="text-sm px-2.5 py-1 rounded-lg bg-card border border-border text-foreground/80">{item}</span>
-                  ))}
-                </div>
+                <TechTags tech={job.tech} />
               </div>
             ))}
           </div>
