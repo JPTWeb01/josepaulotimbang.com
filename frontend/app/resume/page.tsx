@@ -74,7 +74,7 @@ const experience = [
           "Built an AI recipe platform for a family-owned Kapampangan food business; caches every AI recipe in MongoDB",
           "Added Gemini with Groq fallback, a meal planner with PDF grocery lists, a JWT admin dashboard, CSP/HSTS, and CI/CD",
         ],
-        tech: ["React", "Python", "Flask", "MongoDB Atlas", "Gemini API", "Groq API", "JWT", "Docker", "Hugging Face Spaces", "GitHub Actions"],
+        tech: ["React", "Python", "Flask", "MongoDB", "Gemini API", "Groq API", "JWT", "Docker", "Hugging Face Spaces", "GitHub Actions"],
       },
       {
         name: "MyCuddlyCub.ca - E-Commerce Store",
@@ -185,7 +185,7 @@ const skills = [
   { category: "Languages", items: ["JavaScript", "TypeScript", "Python", "PHP", "SQL"] },
   { category: "Frontend", items: ["React", "Next.js", "HTML5", "CSS3", "Tailwind CSS", "shadcn/ui", "Bootstrap", "Vite"] },
   { category: "Backend & APIs", items: ["FastAPI", "Flask", "CodeIgniter 4", "REST APIs", "SQLAlchemy", "Pydantic", "WordPress Plugin Development"] },
-  { category: "Databases", items: ["MySQL", "PostgreSQL", "MongoDB Atlas", "SQLite", "Redis"] },
+  { category: "Databases", items: ["MySQL", "PostgreSQL", "MongoDB", "SQLite", "Redis"] },
   { category: "AI & LLMs", items: ["Google Gemini API", "Groq API", "OpenRouter", "Ollama (local LLMs)", "AI Agents & Tool Use", "Multi-Provider Fallback", "LLM Integration", "Prompt Engineering", "Retrieval-Augmented Generation (RAG)", "Speech-to-Text (Whisper)", "Text-to-Speech"] },
   { category: "E-Commerce & CMS", items: ["WooCommerce", "Stripe Checkout & Webhooks", "Shopify", "WordPress (incl. headless)"] },
   { category: "DevOps & Cloud", items: ["Git", "GitHub Actions", "CI/CD", "Docker", "Docker Compose", "Linux/SSH", "Hostinger", "Render", "Hugging Face Spaces"] },

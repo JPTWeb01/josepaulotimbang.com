@@ -25,7 +25,7 @@ const experiences = [
     highlights: [
       "Built Job Finder — agentic AI job search that runs daily on GitHub Actions, scores postings from 8 sources against my resume with Gemini (OpenRouter and Groq fallbacks), and drafts cover letters and interview prep",
       "Built Syrion — local-first personal AI assistant with on-device Ollama models, passkey login, approval for every agent action, a hash-chained audit log, RAG over personal notes, and Whisper voice input",
-      "Built pamangan.com — AI recipe platform with Google Gemini and Groq fallback, React, Flask, MongoDB Atlas, and a JWT admin dashboard, now powering the website of a small family-owned Kapampangan food business",
+      "Built pamangan.com — AI recipe platform with Google Gemini and Groq fallback, React, Flask, MongoDB, and a JWT admin dashboard, now powering the website of a small family-owned Kapampangan food business",
       "Launched MyCuddlyCub.ca — Canadian online store with headless WordPress + WooCommerce, a static Next.js storefront, Stripe Checkout, order tracking, and automatic rebuilds on catalogue changes",
       "Built The Playmix Pantry — headless WooCommerce + Next.js store for a Canadian sensory toy shop with Stripe checkout, province-based shipping, and Chit Chats shipment integration",
       "Rebuilt josepaulotimbang.com in Next.js 16 with a CodeIgniter 4 API, an AI resume chatbot, and a JWT admin dashboard for GA4 and Search Console analytics, AI chat logs, and job matches",

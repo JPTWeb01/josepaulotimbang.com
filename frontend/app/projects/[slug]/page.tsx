@@ -80,7 +80,7 @@ const projects: Record<string, {
     status: "Live",
     description:
       "pamangan.com is a full-stack AI-powered recipe platform celebrating Filipino cuisine and global flavors. Users can search the recipe library or generate any recipe with AI, build grocery lists, get per-serving nutrition estimates, learn the history behind each dish, and plan meals for the week. A database-first search strategy keeps AI API calls to a minimum. The platform now lives on as the Recipe Kitchen inside the website for Pamangan, a small family-owned Kapampangan food business in Stittsville and Kanata (Ottawa), which adds a menu, a pre-order flow, and dish requests.",
-    tech: ["React 18", "Flask", "Python", "MongoDB Atlas", "Gemini", "Groq", "PyMongo", "Bootstrap 5", "Google Analytics 4", "Hugging Face Spaces", "Hostinger"],
+    tech: ["React 18", "Flask", "Python", "MongoDB", "Gemini", "Groq", "PyMongo", "Bootstrap 5", "Google Analytics 4", "Hugging Face Spaces", "Hostinger"],
     features: [
       "AI recipe generation in the Recipe Kitchen using Google Gemini (primary) and Groq gpt-oss-20b (fallback), with configurable models",
       "Database-first search — MongoDB text index checked before any AI API call",

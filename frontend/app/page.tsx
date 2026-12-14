@@ -20,7 +20,7 @@ const featuredProjects = [
     title: "pamangan.com",
     excerpt:
       "AI-powered recipe platform with AI generation, grocery lists, and nutrition analysis — also the ordering site for a small family-owned Kapampangan food business.",
-    tech: ["React 18", "Flask", "MongoDB Atlas", "Gemini", "Groq"],
+    tech: ["React 18", "Flask", "MongoDB", "Gemini", "Groq"],
     github: "https://github.com/JPTWeb01/pamangan.com",
     live: "https://pamangan.com",
     status: "Live" as const,
