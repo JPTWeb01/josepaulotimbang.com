@@ -29,7 +29,7 @@ const experiences = [
       "Launched MyCuddlyCub.ca — Canadian online store with headless WordPress + WooCommerce, a static Next.js storefront, Stripe Checkout, order tracking, and automatic rebuilds on catalogue changes",
       "Built The Playmix Pantry — headless WooCommerce + Next.js store for a Canadian sensory toy shop with Stripe checkout, province-based shipping, and Chit Chats shipment integration",
       "Rebuilt josepaulotimbang.com in Next.js 16 with a CodeIgniter 4 API, an AI resume chatbot, and a JWT admin dashboard for GA4 and Search Console analytics, AI chat logs, and job matches",
-      "Built FluentPilot — voice AI English coach for web and mobile (React, React Native/Expo, FastAPI) with Groq, Gemini, and Ollama fallbacks for chat, speech-to-text, and text-to-speech",
+      "Built FluentPilot — voice AI English coach for the web (React, FastAPI) with Groq, Gemini, and Ollama fallbacks for chat, speech-to-text, and text-to-speech",
       "Shipped DevQuiz — developer quiz platform with AI-generated questions and an AI tutor (Groq, Gemini), role-based access, FastAPI, and GitHub Actions CI/CD",
       "Created AI Blog Generator — WordPress plugin using the Groq API (Llama 3.3 70B), React 18, Webpack, and WP-Cron for daily auto-posting",
       "Built Paulo AI Resume Chatbot — Flask + Gemini chat backend on Render.com, first embedded as a WordPress plugin and now powering this site's chat widget",

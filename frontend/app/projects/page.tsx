@@ -78,8 +78,8 @@ const projects = [
     slug: "fluentpilot",
     title: "FluentPilot",
     excerpt:
-      "Voice-first AI English speaking coach for web and mobile — push-to-talk practice, grammar and pronunciation feedback, and mock interviews, with fallbacks across Groq, Gemini, and Ollama.",
-    tech: ["Python", "FastAPI", "PostgreSQL", "React", "React Native", "Expo", "Groq", "Gemini", "Ollama"],
+      "Voice-first AI English speaking coach on the web — push-to-talk practice, grammar and pronunciation feedback, and interview practice, with fallbacks across Groq, Gemini, and Ollama.",
+    tech: ["Python", "FastAPI", "PostgreSQL", "React", "TypeScript", "Groq", "Gemini", "Ollama"],
     github: "https://github.com/JPTWeb01/fluentpilot",
     live: null,
     status: "Completed" as const,

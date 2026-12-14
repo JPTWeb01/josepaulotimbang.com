@@ -120,7 +120,7 @@ const experience = [
         points: [
           "Voice AI speaking coach; AI orchestrator falls back across Groq, Gemini, Ollama for chat, speech-to-text, TTS",
         ],
-        tech: ["Python", "FastAPI", "PostgreSQL", "Redis", "React", "Groq API", "Gemini API", "Ollama", "pytest", "Jest"],
+        tech: ["Python", "FastAPI", "PostgreSQL", "Redis", "React", "Groq API", "Gemini API", "Ollama", "pytest", "Vitest"],
       },
       {
         name: "AI Blog Generator - WordPress Plugin",
@@ -190,7 +190,7 @@ const skills = [
   { category: "E-Commerce & CMS", items: ["WooCommerce", "Stripe Checkout & Webhooks", "Shopify", "WordPress (incl. headless)"] },
   { category: "DevOps & Cloud", items: ["Git", "GitHub Actions", "CI/CD", "Docker", "Docker Compose", "Linux/SSH", "Hostinger", "Render", "Hugging Face Spaces"] },
   { category: "Security", items: ["JWT Authentication", "Passkeys (WebAuthn)", "Security Headers (CSP, HSTS)", "Rate Limiting", "Secret Scanning"] },
-  { category: "Testing", items: ["pytest", "Jest"] },
+  { category: "Testing", items: ["pytest", "Vitest", "Playwright"] },
   { category: "SEO & Analytics", items: ["Google Analytics 4", "Google Search Console", "Yoast SEO", "SEMrush"] },
   { category: "Design", items: ["Figma", "Photoshop"] },
 ];
