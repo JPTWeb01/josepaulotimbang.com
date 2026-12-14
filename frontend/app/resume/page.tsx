@@ -1,6 +1,9 @@
 ﻿import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { Download, ExternalLink, MapPin, Mail, Phone } from "lucide-react";
 import AnimateIn from "@/components/ui/AnimateIn";
 
@@ -223,6 +226,14 @@ function Bullets({ points }: { points: string[] }) {
   );
 }
 
+// The PDF keeps one file name, so browsers reuse an old cached copy after it
+// changes. A content hash in the link (computed at build time) forces a fresh download.
+const pdfVersion = createHash("sha256")
+  .update(readFileSync(path.join(process.cwd(), "public", "jose-paulo-timbang-resume.pdf")))
+  .digest("hex")
+  .slice(0, 10);
+const pdfHref = `/jose-paulo-timbang-resume.pdf?v=${pdfVersion}`;
+
 export default function ResumePage() {
   return (
     <main className="max-w-4xl mx-auto px-6 py-24">
@@ -243,10 +254,10 @@ export default function ResumePage() {
               </Link>
             </div>
           </div>
-          <Link href="/jose-paulo-timbang-resume.pdf" target="_blank"
+          <a href={pdfHref} target="_blank" rel="noopener"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-medium hover:bg-primary/90 transition-colors glow-primary-sm shrink-0">
             <Download size={15} />Download PDF
-          </Link>
+          </a>
         </div>
       </AnimateIn>
 
