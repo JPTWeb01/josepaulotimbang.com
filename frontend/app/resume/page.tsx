@@ -163,7 +163,7 @@ const experience = [
       "Developed and maintained responsive websites and custom internal management tools",
       "Integrated live chat, social media channels, and SEO strategies to increase engagement",
     ],
-    tech: ["PHP", "JavaScript", "HTML", "CSS", "SEO"],
+    tech: ["PHP", "JavaScript", "HTML", "CSS"],
   },
   {
     company: "Various US Clients",
@@ -179,15 +179,18 @@ const experience = [
 ] as Job[];
 
 const skills = [
-  { category: "Languages", items: ["JavaScript", "TypeScript", "Python", "PHP", "SQL", "HTML5", "CSS3"] },
-  { category: "Frontend", items: ["React", "Next.js", "React Native", "Expo", "Vite", "Tailwind CSS", "shadcn/ui", "Bootstrap"] },
+  { category: "Languages", items: ["JavaScript", "TypeScript", "Python", "PHP", "SQL"] },
+  { category: "Frontend", items: ["React", "Next.js", "HTML5", "CSS3", "Tailwind CSS", "shadcn/ui", "Bootstrap", "Vite"] },
+  { category: "Mobile", items: ["React Native", "Expo"] },
   { category: "Backend & APIs", items: ["FastAPI", "Flask", "CodeIgniter 4", "REST APIs", "SQLAlchemy", "Pydantic", "WordPress Plugin Development"] },
   { category: "Databases", items: ["MySQL", "PostgreSQL", "MongoDB Atlas", "SQLite", "Redis"] },
   { category: "AI & LLMs", items: ["Google Gemini API", "Groq API", "OpenRouter", "Ollama (local LLMs)", "AI Agents & Tool Use", "LLM Integration", "Multi-Provider Fallback", "Prompt Engineering", "Retrieval-Augmented Generation (RAG)", "Speech-to-Text (Whisper)", "Text-to-Speech"] },
-  { category: "E-Commerce", items: ["WooCommerce", "Headless WordPress", "Stripe Checkout & Webhooks", "Shopify"] },
+  { category: "E-Commerce & CMS", items: ["WooCommerce", "Stripe Checkout & Webhooks", "Shopify", "WordPress (incl. headless)"] },
   { category: "DevOps & Cloud", items: ["Git", "GitHub Actions", "CI/CD", "Docker", "Docker Compose", "Linux/SSH", "Hostinger", "Render", "Hugging Face Spaces"] },
-  { category: "Security & Testing", items: ["JWT Authentication", "Passkeys (WebAuthn)", "Security Headers (CSP, HSTS)", "Rate Limiting", "Secret Scanning", "pytest", "Jest"] },
-  { category: "SEO & Analytics", items: ["Google Analytics 4", "Google Search Console", "Yoast SEO", "SEMrush", "Figma", "Photoshop"] },
+  { category: "Security", items: ["JWT Authentication", "Passkeys (WebAuthn)", "Security Headers (CSP, HSTS)", "Rate Limiting", "Secret Scanning"] },
+  { category: "Testing", items: ["pytest", "Jest"] },
+  { category: "SEO & Analytics", items: ["Google Analytics 4", "Google Search Console", "Yoast SEO", "SEMrush"] },
+  { category: "Design", items: ["Figma", "Photoshop"] },
 ];
 
 const certifications = [
