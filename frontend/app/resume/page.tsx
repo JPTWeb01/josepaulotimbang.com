@@ -88,7 +88,7 @@ const experience = [
       },
       {
         name: "The Playmix Pantry - E-Commerce Store",
-        period: "Nov 2026 - Dec 2026",
+        period: "Nov 2026 - Present",
         points: [
           "Built a headless WooCommerce + Next.js store for a Canadian sensory toy shop, with a custom plugin for Stripe checkout, province-based shipping, and Chit Chats shipments with tracking sync",
         ],
