@@ -186,7 +186,7 @@ const skills = [
   { category: "Frontend", items: ["React", "Next.js", "HTML5", "CSS3", "Tailwind CSS", "shadcn/ui", "Bootstrap", "Vite"] },
   { category: "Backend & APIs", items: ["FastAPI", "Flask", "CodeIgniter 4", "REST APIs", "SQLAlchemy", "Pydantic", "WordPress Plugin Development"] },
   { category: "Databases", items: ["MySQL", "PostgreSQL", "MongoDB", "SQLite", "Redis"] },
-  { category: "AI & LLMs", items: ["Google Gemini API", "Groq API", "OpenRouter", "Ollama (local LLMs)", "AI Agents & Tool Use", "Multi-Provider Fallback", "LLM Integration", "Prompt Engineering", "Retrieval-Augmented Generation (RAG)", "Speech-to-Text (Whisper)", "Text-to-Speech"] },
+  { category: "AI & LLMs", items: ["Google Gemini API", "Groq API", "OpenRouter", "Ollama (local LLMs)", "AI Agents & Tool Use", "Multi-Provider Fallback", "LLM Integration", "Prompt Engineering", "Retrieval-Augmented Generation (RAG)", "Speech-to-Text (Whisper)", "Text-to-Speech", "AI Coding Agents (Claude Code, Codex)"] },
   { category: "E-Commerce & CMS", items: ["WooCommerce", "Stripe Checkout & Webhooks", "Shopify", "WordPress (incl. headless)"] },
   { category: "DevOps & Cloud", items: ["Git", "GitHub Actions", "CI/CD", "Docker", "Docker Compose", "Linux/SSH", "Hostinger", "Render", "Hugging Face Spaces"] },
   { category: "Security", items: ["JWT Authentication", "Passkeys (WebAuthn)", "Security Headers (CSP, HSTS)", "Rate Limiting", "Secret Scanning"] },

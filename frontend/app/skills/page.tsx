@@ -68,6 +68,8 @@ const skillGroups = [
       { name: "Prompt Engineering", level: 80 },
       { name: "Retrieval-Augmented Generation", level: 72 },
       { name: "Speech-to-Text / Text-to-Speech", level: 62 },
+      { name: "AI Coding Agents: Claude Code", level: 85 },
+      { name: "AI Coding Agents: Codex", level: 70 },
     ],
   },
   {

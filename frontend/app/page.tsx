@@ -51,7 +51,7 @@ const skillGroups = [
   { label: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Framer Motion"] },
   { label: "Backend", items: ["Python / FastAPI", "Python / Flask", "PHP / CodeIgniter", "REST APIs", "WordPress / WooCommerce"] },
   { label: "Database & Cloud", items: ["MySQL", "PostgreSQL", "MongoDB", "SQLite", "Redis", "Docker & CI/CD", "Cloud Hosting"] },
-  { label: "AI", items: ["Gemini API", "Groq API", "Ollama (local LLMs)", "AI Agents & Tool Use", "LangGraph", "Prompt Engineering", "Retrieval-Augmented Generation"] },
+  { label: "AI", items: ["Gemini API", "Groq API", "Ollama (local LLMs)", "AI Agents & Tool Use", "LangGraph", "Prompt Engineering", "Retrieval-Augmented Generation", "AI Coding Agents (Claude Code, Codex)"] },
 ];
 
 const stats = [
