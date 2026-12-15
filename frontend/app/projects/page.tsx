@@ -29,7 +29,7 @@ const projects = [
     title: "Syrion",
     excerpt:
       "Local-first personal AI assistant — runs LLMs on my own PC with Ollama, asks before using cloud models, and needs my approval for every action an agent takes.",
-    tech: ["Python", "FastAPI", "Next.js", "TypeScript", "Ollama", "WebAuthn", "Whisper"],
+    tech: ["Python", "FastAPI", "Next.js", "TypeScript", "Ollama", "LangGraph", "WebAuthn", "Whisper"],
     github: "https://github.com/JPTWeb01/syrion-personal-assistant",
     live: null,
     status: "Completed" as const,

@@ -52,7 +52,7 @@ const projects: Record<string, {
     status: "Completed",
     description:
       "Syrion is a local-first, cloud-assisted, human-controlled AI assistant. Its intelligence runs on my own Windows PC through Ollama, it asks before sending anything to cloud models (Groq, Gemini), and every action an agent takes on my behalf needs my explicit, one-time approval. A Next.js dashboard covers chat, notes, agents, and voice, and I can reach it remotely through an end-to-end encrypted relay. It was built in versioned phases through pull requests, with 53 architecture decision records documenting the design.",
-    tech: ["Python", "FastAPI", "SQLite", "Alembic", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Ollama", "Groq API", "Gemini API", "Whisper", "WebAuthn", "PHP", "OpenAPI", "GitHub Actions"],
+    tech: ["Python", "FastAPI", "SQLite", "Alembic", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Ollama", "LangGraph", "Agent Orchestration", "Groq API", "Gemini API", "Whisper", "WebAuthn", "PHP", "OpenAPI", "GitHub Actions"],
     features: [
       "Local LLM chat through Ollama, with live hardware readings and a resource guard",
       "Cloud models (Groq, Gemini) only after a transmission card shows what will be sent, with usage limits tracked",
@@ -60,6 +60,7 @@ const projects: Record<string, {
       "Passkey (WebAuthn) login, hash-chained audit log with verification, and an emergency stop from the UI, tray, or hotkey",
       "Chat that searches my Obsidian notes and imported ChatGPT and Claude chats (retrieval-augmented generation)",
       "Specialized agents: morning brief, research, insights, learning, application tracker, and interview prep",
+      "Agent orchestration: a registry gives each agent its own tool allowlist, enforced by the Permission Gateway, and a LangGraph workflow runs the morning brief's nine sources in parallel before composing it",
       "Reads Job Finder's results and can start a Job Finder run",
       "Hands-free voice with the wake word \"Syrion\" and Whisper speech-to-text",
       "Remote dashboard through a PHP relay on shared hosting, with end-to-end encryption so the relay never sees content",
@@ -194,7 +195,7 @@ const projects: Record<string, {
     status: "Completed",
     description:
       "FluentPilot is a voice-first AI English speaking coach. Learners practise by talking: the app records them, transcribes what they said, replies through an AI coach with grammar, pronunciation, and vocabulary feedback, and speaks the answer back. It includes interview and workplace practice, built as a modular monolith with a provider-agnostic AI layer.",
-    tech: ["Python", "FastAPI", "SQLAlchemy", "Alembic", "PostgreSQL", "Redis", "React", "TypeScript", "Vite", "Zustand", "TanStack Query", "Groq", "Gemini", "Ollama", "Docker", "pytest", "Vitest"],
+    tech: ["Python", "FastAPI", "SQLAlchemy", "Alembic", "PostgreSQL", "Redis", "React", "TypeScript", "Vite", "Zustand", "TanStack Query", "Groq", "Gemini", "Ollama", "Docker", "Pytest", "Vitest"],
     features: [
       "Push-to-talk voice conversation: record, transcribe, reply, and play back the spoken answer",
       "Coach feedback on grammar, pronunciation, and vocabulary",
@@ -204,7 +205,7 @@ const projects: Record<string, {
       "In-app panel showing remaining API quota",
       "JWT authentication with access and rotating refresh tokens",
       "React web app built with Vite, Tailwind, Zustand, and TanStack Query",
-      "Docker Compose for Postgres, Redis, and the API; tests with pytest and Vitest",
+      "Docker Compose for Postgres, Redis, and the API; tests with Pytest and Vitest",
     ],
     challenges:
       "Free AI tiers have tight and different limits for chat, transcription, and speech, and Gemini doesn't report how much text-to-speech quota is left.",
