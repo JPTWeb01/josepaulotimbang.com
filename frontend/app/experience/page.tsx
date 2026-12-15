@@ -21,7 +21,7 @@ const experiences = [
     end_date: null,
     is_current: true,
     description:
-      "Designing, building, and deploying full-stack web and AI applications end to end, from architecture and APIs to CI/CD and hosting. Recent work centres on AI agents, local and cloud LLMs, and headless e-commerce.",
+      "Designing, building, and deploying full-stack web and AI applications end to end, from architecture and APIs to CI/CD and cloud hosting. Recent work centres on AI agents, local and cloud LLMs, and headless e-commerce.",
     highlights: [
       "Built Job Finder — agentic AI job search that runs daily on GitHub Actions, scores postings from 8 sources against my resume with Gemini (OpenRouter and Groq fallbacks), and drafts cover letters and interview prep",
       "Built Syrion — local-first personal AI assistant with on-device Ollama models, passkey login, approval for every agent action, a hash-chained audit log, RAG over personal notes, and Whisper voice input",

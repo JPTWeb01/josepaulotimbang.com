@@ -42,7 +42,7 @@ const experience = [
     period: "",
     current: true,
     points: [
-      "Build and deploy full-stack web and AI apps end to end: architecture, APIs, databases, CI/CD, and hosting",
+      "Build and deploy full-stack web and AI apps end to end: architecture, APIs, databases, CI/CD, and cloud hosting",
     ],
     projects: [
       {
