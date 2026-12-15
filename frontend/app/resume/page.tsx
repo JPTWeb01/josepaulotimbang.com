@@ -64,7 +64,7 @@ const experience = [
           "Secured it with passkey (WebAuthn) login, per-action approval, a hash-chained audit log, and a threat model",
           "Added a Next.js dashboard with RAG chat over notes, specialized agents, and Whisper speech-to-text voice input",
         ],
-        tech: ["Python", "FastAPI", "SQLite", "Next.js", "TypeScript", "Tailwind CSS", "Ollama", "Groq API", "Gemini API", "Whisper", "WebAuthn"],
+        tech: ["Python", "FastAPI", "SQLite", "Next.js", "TypeScript", "Tailwind CSS", "Ollama", "LangGraph", "Agent Orchestration", "Groq API", "Gemini API", "Whisper", "WebAuthn"],
       },
       {
         name: "pamangan.com - AI Recipe Platform",
@@ -120,7 +120,7 @@ const experience = [
         points: [
           "Built a voice AI coach whose orchestrator falls back across Groq, Gemini, Ollama for chat, speech-to-text, TTS",
         ],
-        tech: ["Python", "FastAPI", "PostgreSQL", "Redis", "React", "Groq API", "Gemini API", "Ollama", "pytest", "Vitest"],
+        tech: ["Python", "FastAPI", "PostgreSQL", "Redis", "React", "Groq API", "Gemini API", "Ollama", "Pytest", "Vitest"],
       },
       {
         name: "AI Blog Generator - WordPress Plugin",
@@ -190,7 +190,7 @@ const skills = [
   { category: "E-Commerce & CMS", items: ["WooCommerce", "Stripe Checkout & Webhooks", "Shopify", "WordPress (incl. headless)"] },
   { category: "DevOps & Cloud", items: ["Git", "GitHub Actions", "CI/CD", "Docker", "Docker Compose", "Linux/SSH", "Hostinger", "Render", "Hugging Face Spaces"] },
   { category: "Security", items: ["JWT Authentication", "Passkeys (WebAuthn)", "Security Headers (CSP, HSTS)", "Rate Limiting", "Secret Scanning"] },
-  { category: "Testing", items: ["pytest", "Vitest", "Playwright"] },
+  { category: "Testing", items: ["Pytest", "Vitest", "Playwright"] },
   { category: "SEO & Analytics", items: ["Google Analytics 4", "Google Search Console", "Yoast SEO", "SEMrush"] },
   { category: "Design", items: ["Figma", "Photoshop"] },
 ];

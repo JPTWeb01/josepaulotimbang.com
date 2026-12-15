@@ -103,7 +103,7 @@ const skillGroups = [
   {
     category: "Testing",
     skills: [
-      { name: "pytest", level: 62 },
+      { name: "Pytest", level: 62 },
       { name: "Vitest", level: 60 },
       { name: "Playwright", level: 60 },
     ],
